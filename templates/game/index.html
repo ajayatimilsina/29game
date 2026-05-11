@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>29 Card Game</title>
+  <link rel="stylesheet" href="{% static 'game/css/style.css' %}">
+</head>
+<body>
+  <main class="container">
+    <header class="panel top-panel">
+      <h1 id="titleText">29 Card Game</h1>
+      <div class="scores">
+        <span id="teamOneText">Team 1</span>: <strong id="scoreTeamOne">0</strong>
+        <span class="sep">|</span>
+        <span id="teamTwoText">Team 2</span>: <strong id="scoreTeamTwo">0</strong>
+      </div>
+      <div class="controls">
+        <button id="restartBtn" class="btn">Restart Round</button>
+        <button id="languageBtn" class="btn secondary">NP</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>Players</h2>
+      <div id="playerCards" class="player-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Player Setup (Name, Country, Photo)</h2>
+      <div class="profile-grid">
+        <div class="profile-form-card">
+          <h3>P0 (You)</h3>
+          <input id="name_P0" type="text" placeholder="Name">
+          <input id="country_P0" type="text" placeholder="Country">
+          <input id="photo_P0" type="file" accept="image/*">
+        </div>
+        <div class="profile-form-card">
+          <h3>P1</h3>
+          <input id="name_P1" type="text" placeholder="Name">
+          <input id="country_P1" type="text" placeholder="Country">
+          <input id="photo_P1" type="file" accept="image/*">
+        </div>
+        <div class="profile-form-card">
+          <h3>P2</h3>
+          <input id="name_P2" type="text" placeholder="Name">
+          <input id="country_P2" type="text" placeholder="Country">
+          <input id="photo_P2" type="file" accept="image/*">
+        </div>
+        <div class="profile-form-card">
+          <h3>P3</h3>
+          <input id="name_P3" type="text" placeholder="Name">
+          <input id="country_P3" type="text" placeholder="Country">
+          <input id="photo_P3" type="file" accept="image/*">
+        </div>
+      </div>
+      <div class="controls">
+        <button id="saveProfilesBtn" class="btn">Save Player Info</button>
+      </div>
+    </section>
+
+    <section class="panel status-panel">
+      <p><span id="phaseLabel">Phase</span>: <strong id="phaseValue">-</strong></p>
+      <p><span id="turnLabel">Turn</span>: <strong id="turnValue">-</strong></p>
+      <p><span id="bidLabel">Highest Bid</span>: <strong id="bidValue">-</strong></p>
+      <p><span id="trumpLabel">Trump</span>: <strong id="trumpValue">-</strong></p>
+    </section>
+
+    <section id="biddingControls" class="panel hidden">
+      <h2 id="biddingTitle">Bidding</h2>
+      <div class="bid-actions">
+        <label for="bidInput" id="bidInputLabel">Bid Value (17-29)</label>
+        <input id="bidInput" type="number" min="17" max="29" value="17">
+        <button id="bidBtn" class="btn">Bid</button>
+        <button id="passBtn" class="btn secondary">Pass</button>
+      </div>
+    </section>
+
+    <section id="trumpControls" class="panel hidden">
+      <h2 id="trumpTitle">Select Trump</h2>
+      <div class="trump-actions">
+        <button class="btn suit-btn" data-suit="S">Spades</button>
+        <button class="btn suit-btn" data-suit="H">Hearts</button>
+        <button class="btn suit-btn" data-suit="D">Diamonds</button>
+        <button class="btn suit-btn" data-suit="C">Clubs</button>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <h2 id="trickTitle">Current Trick</h2>
+      <div id="trickCards" class="trick-grid"></div>
+    </section>
+
+    <section class="panel hand-panel">
+      <h2 id="yourHandTitle">Your Hand</h2>
+      <div id="handCards" class="card-row"></div>
+    </section>
+
+    <section class="panel log-panel">
+      <h2 id="logTitle">Game Log</h2>
+      <ul id="gameLog"></ul>
+    </section>
+  </main>
+  <script src="{% static 'game/js/app.js' %}"></script>
+</body>
+</html>

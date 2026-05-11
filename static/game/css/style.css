@@ -1,0 +1,176 @@
+:root {
+  --bg: #0e5a3b;
+  --panel: #114d35;
+  --accent: #ffd54f;
+  --text: #f5f7f8;
+  --muted: #c7d8cf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.top-panel h1 {
+  margin: 0 0 6px;
+}
+
+.scores,
+.controls,
+.status-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn.secondary {
+  background: #2b7155;
+  color: #fff;
+}
+
+.hidden {
+  display: none;
+}
+
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.player-card {
+  background: #0c3f2b;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.player-photo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  background: #173f30;
+}
+
+.player-name {
+  font-weight: 700;
+}
+
+.player-country {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.profile-form-card {
+  background: #0c3f2b;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.profile-form-card h3 {
+  margin: 0 0 8px;
+}
+
+.profile-form-card input[type="text"],
+.profile-form-card input[type="file"] {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 7px;
+  border-radius: 6px;
+  border: 1px solid #3a755d;
+  background: #f5f7f8;
+  color: #111;
+}
+
+.card-row,
+.trick-grid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 64px;
+  height: 92px;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.playable {
+  border-color: #3cb371;
+  box-shadow: 0 0 0 2px rgba(60, 179, 113, 0.35);
+  cursor: pointer;
+}
+
+.playable:hover {
+  transform: translateY(-4px);
+}
+
+.not-playable {
+  opacity: 0.55;
+}
+
+#gameLog {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: 52px;
+    height: 78px;
+    font-size: 14px;
+  }
+
+  .btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}

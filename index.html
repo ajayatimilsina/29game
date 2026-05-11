@@ -1,0 +1,387 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>29 Card Game</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:Arial, sans-serif;
+      background:#0b5d3b;
+      color:white;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:10px;
+    }
+
+    h1{
+      margin-top:10px;
+      margin-bottom:15px;
+    }
+
+    .top-bar{
+      width:100%;
+      max-width:900px;
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:20px;
+      background:#08472d;
+      padding:15px;
+      border-radius:10px;
+    }
+
+    .info-box{
+      font-size:18px;
+      font-weight:bold;
+    }
+
+    .table{
+      width:100%;
+      max-width:900px;
+      min-height:300px;
+      border:3px solid rgba(255,255,255,0.2);
+      border-radius:20px;
+      position:relative;
+      padding:20px;
+      background:#0d6b44;
+    }
+
+    .player{
+      position:absolute;
+      text-align:center;
+    }
+
+    .player-top{
+      top:10px;
+      left:50%;
+      transform:translateX(-50%);
+    }
+
+    .player-left{
+      left:10px;
+      top:50%;
+      transform:translateY(-50%);
+    }
+
+    .player-right{
+      right:10px;
+      top:50%;
+      transform:translateY(-50%);
+    }
+
+    .player-bottom{
+      bottom:10px;
+      left:50%;
+      transform:translateX(-50%);
+    }
+
+    .played-card{
+      width:60px;
+      height:90px;
+      background:white;
+      color:black;
+      border-radius:8px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin-top:5px;
+      font-size:24px;
+      font-weight:bold;
+    }
+
+    .center-area{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      text-align:center;
+    }
+
+    .trump{
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    .hand{
+      margin-top:25px;
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:10px;
+      max-width:900px;
+    }
+
+    .card{
+      width:70px;
+      height:100px;
+      background:white;
+      color:black;
+      border-radius:10px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:24px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.2s;
+      user-select:none;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      background:#ffe082;
+    }
+
+    .active-turn{
+      color:yellow;
+    }
+
+    button{
+      margin-top:20px;
+      padding:12px 20px;
+      border:none;
+      border-radius:8px;
+      background:#ff9800;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#f57c00;
+    }
+
+    @media(max-width:600px){
+
+      .card{
+        width:55px;
+        height:85px;
+        font-size:20px;
+      }
+
+      .played-card{
+        width:50px;
+        height:75px;
+        font-size:20px;
+      }
+
+      .info-box{
+        font-size:15px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>29 Card Game</h1>
+
+  <div class="top-bar">
+    <div class="info-box" id="turnInfo">
+      Turn: You
+    </div>
+
+    <div class="info-box" id="trumpInfo">
+      Trump: ♥
+    </div>
+
+    <div class="info-box" id="scoreInfo">
+      Team A: 0 | Team B: 0
+    </div>
+  </div>
+
+  <div class="table">
+
+    <div class="player player-top">
+      Bot 1
+      <div class="played-card" id="bot1Card">🂠</div>
+    </div>
+
+    <div class="player player-left">
+      Bot 2
+      <div class="played-card" id="bot2Card">🂠</div>
+    </div>
+
+    <div class="player player-right">
+      Bot 3
+      <div class="played-card" id="bot3Card">🂠</div>
+    </div>
+
+    <div class="player player-bottom">
+      You
+      <div class="played-card" id="youCard">🂠</div>
+    </div>
+
+    <div class="center-area">
+      <div class="trump">
+        Bid: 22
+      </div>
+
+      <div>
+        Current Trick
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hand" id="hand"></div>
+
+  <button onclick="restartGame()">
+    Restart Game
+  </button>
+
+  <script>
+
+    const suits = ['♠','♥','♦','♣'];
+    const ranks = ['7','8','9','10','J','Q','K','A'];
+
+    let hand = [];
+
+    function createDeck(){
+
+      let deck = [];
+
+      for(let suit of suits){
+
+        for(let rank of ranks){
+
+          deck.push({
+            suit:suit,
+            rank:rank,
+            label:rank + suit
+          });
+
+        }
+
+      }
+
+      return shuffle(deck);
+
+    }
+
+    function shuffle(array){
+
+      for(let i=array.length-1;i>0;i--){
+
+        const j = Math.floor(Math.random() * (i+1));
+
+        [array[i], array[j]] = [array[j], array[i]];
+
+      }
+
+      return array;
+
+    }
+
+    function dealCards(){
+
+      let deck = createDeck();
+
+      hand = deck.slice(0,8);
+
+      renderHand();
+
+    }
+
+    function renderHand(){
+
+      const handDiv = document.getElementById('hand');
+
+      handDiv.innerHTML = '';
+
+      hand.forEach((card,index)=>{
+
+        const div = document.createElement('div');
+
+        div.className = 'card';
+
+        div.innerHTML = card.label;
+
+        div.onclick = () => playCard(index);
+
+        handDiv.appendChild(div);
+
+      });
+
+    }
+
+    function randomCard(){
+
+      let suit = suits[Math.floor(Math.random()*suits.length)];
+
+      let rank = ranks[Math.floor(Math.random()*ranks.length)];
+
+      return rank + suit;
+
+    }
+
+    function playCard(index){
+
+      const card = hand[index];
+
+      document.getElementById('youCard').innerHTML = card.label;
+
+      hand.splice(index,1);
+
+      renderHand();
+
+      document.getElementById('turnInfo').innerHTML = 'Turn: Bots Playing';
+
+      setTimeout(()=>{
+
+        document.getElementById('bot1Card').innerHTML = randomCard();
+
+      },500);
+
+      setTimeout(()=>{
+
+        document.getElementById('bot2Card').innerHTML = randomCard();
+
+      },1000);
+
+      setTimeout(()=>{
+
+        document.getElementById('bot3Card').innerHTML = randomCard();
+
+      },1500);
+
+      setTimeout(()=>{
+
+        document.getElementById('turnInfo').innerHTML = 'Turn: You';
+
+      },2000);
+
+    }
+
+    function restartGame(){
+
+      document.getElementById('youCard').innerHTML = '🂠';
+      document.getElementById('bot1Card').innerHTML = '🂠';
+      document.getElementById('bot2Card').innerHTML = '🂠';
+      document.getElementById('bot3Card').innerHTML = '🂠';
+
+      dealCards();
+
+    }
+
+    dealCards();
+
+  </script>
+
+</body>
+</html>
+```
